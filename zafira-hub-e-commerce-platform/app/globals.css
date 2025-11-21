@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color palette to match Zee Emporium design system */
+  --background: oklch(0.98 0.001 70);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Emerald Green Primary */
+  --primary: oklch(0.445 0.202 159.34);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Deep Navy Secondary */
+  --secondary: oklch(0.145 0.03 259);
+  --secondary-foreground: oklch(1 0 0);
+
+  /* Gold Sand Accent */
+  --accent: oklch(0.72 0.15 90);
+  --accent-foreground: oklch(0.145 0 0);
+
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Cool Grey for borders */
+  --border: oklch(0.92 0 0);
+  --input: oklch(0.96 0 0);
+  --ring: oklch(0.445 0.202 159.34);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+
+  --chart-1: oklch(0.445 0.202 159.34);
+  --chart-2: oklch(0.72 0.15 90);
+  --chart-3: oklch(0.6 0.118 184.704);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.445 0.202 159.34);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.72 0.15 90);
+  --sidebar-accent-foreground: oklch(0.145 0 0);
+  --sidebar-border: oklch(0.92 0 0);
+  --sidebar-ring: oklch(0.445 0.202 159.34);
+
+  /* Added Zee Emporium-specific design tokens and custom shadows */
+  --color-emerald: #0f8a65;
+  --color-emerald-light: #1bb88f;
+  --color-navy: #0c1a2e;
+  --color-gold: #d4a657;
+  --color-dust-grey: #7d7d7d;
+  --color-cool-grey: #eaeaea;
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #fbbf24;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.6 0.2 159);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.75 0.12 90);
+  --accent-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.6 0.2 159);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.6 0.2 159);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.75 0.12 90);
+  --sidebar-accent-foreground: oklch(0.145 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.6 0.2 159);
+}
+
+@theme inline {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added custom shadow classes to Tailwind theme */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-deep: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(15, 138, 101, 0.2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom shadow utilities and typography classes */
+@layer utilities {
+  .shadow-subtle {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-medium {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-deep {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  .shadow-focus {
+    box-shadow: 0 0 0 3px rgba(15, 138, 101, 0.2);
+  }
+}
+
+/* Typography hierarchy and utility classes */
+@layer components {
+  .text-h1 {
+    @apply text-4xl md:text-5xl font-serif font-bold text-secondary leading-tight;
+  }
+
+  .text-h2 {
+    @apply text-2xl md:text-3xl font-serif font-bold text-secondary leading-snug;
+  }
+
+  .text-h3 {
+    @apply text-xl md:text-2xl font-serif font-semibold text-secondary;
+  }
+
+  .text-body-lg {
+    @apply text-lg md:text-xl font-sans text-foreground leading-relaxed;
+  }
+
+  .text-body {
+    @apply text-base font-sans text-foreground leading-relaxed;
+  }
+
+  .text-body-sm {
+    @apply text-sm font-sans text-muted-foreground;
+  }
+
+  .text-label {
+    @apply text-xs font-sans font-medium text-muted-foreground uppercase tracking-wide;
+  }
+
+  /* Button base styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity duration-200 shadow-subtle;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-secondary text-secondary px-6 py-3 rounded-lg font-medium hover:bg-muted transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply border-2 border-border text-foreground px-6 py-3 rounded-lg font-medium hover:bg-muted transition-colors duration-200;
+  }
+
+  /* Card styling */
+  .card-base {
+    @apply bg-card text-card-foreground rounded-xl p-6 shadow-subtle hover:shadow-medium transition-shadow duration-300;
+  }
+
+  /* Input styling */
+  .input-base {
+    @apply px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 bg-input text-foreground;
+  }
+
+  /* Hero Section Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  .animate-slide-up-delay {
+    animation: slideUp 0.8s ease-out 0.2s both;
+  }
+
+  .animate-slide-up-delay-2 {
+    animation: slideUp 0.8s ease-out 0.4s both;
+  }
+
+  .animate-fade-in-delay {
+    animation: fadeIn 1s ease-out 0.6s both;
+  }
+}
