@@ -9,6 +9,8 @@
 # testing
 /coverage
 node_modules/
+.pnpm-store/
+
 
 /build
 /dist
@@ -185,3 +187,5 @@ temp/
 **/public/workbox-*.js.map
 **/public/worker-*.js.map
 
+node_modules/
+.pnpm-store/
