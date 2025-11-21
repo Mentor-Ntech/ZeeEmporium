@@ -8,12 +8,8 @@
 
 # testing
 /coverage
+node_modules/
 
-# next.js
-/.next/
-/out/
-
-# production
 /build
 /dist
 
